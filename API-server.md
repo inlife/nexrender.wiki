@@ -5,6 +5,10 @@ API server is an HTTP server based on [express.js](http://expressjs.com/) that h
 
 API server stores information in local database. Database represented as `json` file, by default called `db.json`, and stored in directory where `nexrener` api server was started. Database file created at first HTTP request. 
 
+Users may create/access/modify [**Projects**](https://github.com/Inlife/nexrender/wiki/Project-model#template) via `nexrender.api`, or via JSON REST API on `nexrender.server`.
+
+Also [rendering node](https://github.com/Inlife/nexrender/wiki/Rendering-node) can be launched on same machine, that runs an api server. They can even be launched together using single terminal command.
+
 ## Prerequisites
 1. Almost any popular operating system: e.g. (Ubuntu, Windows, OS X, ...) is supported
 2. Your machine must have direct ip (if render nodes are outside local network)
