@@ -37,11 +37,11 @@ nexrender --renderer --host=127.0.0.1:3000 --aerender="/Applications/Adobe After
 ```
 
 ## Details
-line-parameters | alias  | description
+parameters | alias  | description
 :--|:-:|:--
 `--renderer` | `-r` | Tells apllication that you want to start rendering node
 `--host`     | `-h` | `host:port`, where [api server](https://github.com/Inlife/nexrender/wiki/Api-server) is working
-`--aerender` |      | Path to local binary **aerender** application that usualy is stored inside AE installation folder
+`--aerender` |      | Path to local **aerender** binary
 
 ## Your render network structure
 ![scheme](https://cloud.githubusercontent.com/assets/2182108/13123764/84efaf94-d5c6-11e5-9517-69f940bfadbc.png)
