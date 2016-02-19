@@ -37,7 +37,7 @@ nexrender --renderer --host=127.0.0.1:3000 --aerender="/Applications/Adobe After
 ```
 
 ## Details
-line parameter | alias  | description
+line-parameters | alias  | description
 :--|:-:|:--
 `--renderer` | `-r` | Tells apllication that you want to start rendering node
 `--host`     | `-h` | `host:port`, where [api server](https://github.com/Inlife/nexrender/wiki/Api-server) is working
