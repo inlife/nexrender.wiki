@@ -34,3 +34,6 @@ parameters | alias  | description
 :--|:-:|:--
 `--api-server`| `-s` | Tells apllication that you want to start api server
 `--port`     | `-p`  | Port to listen
+
+## Your render network structure
+![scheme](https://cloud.githubusercontent.com/assets/2182108/13123764/84efaf94-d5c6-11e5-9517-69f940bfadbc.png)
