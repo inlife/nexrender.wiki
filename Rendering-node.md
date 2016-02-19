@@ -36,6 +36,8 @@ Start `nexrender` rendering node:
 nexrender --renderer --host=127.0.0.1:3000 --aerender="/Applications/Adobe After Effects CC 2015/aerender"
 ```
 
+Also you may create `"templates"` folder, and put there AE projects/templates that will be requested from [project.template](https://github.com/Inlife/nexrender/wiki/Project-model#template). Folders `"temp"` and `"results"` will be created automatically.
+
 ## Details
 parameters | alias  | description
 :--|:-:|:--
