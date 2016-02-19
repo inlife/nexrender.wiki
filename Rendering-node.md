@@ -1,6 +1,6 @@
 # Rendering node
 It is any desktop environment that is running instance of `nexrender.renderer`. 
-Theoretically it can be any machine, but practically it must be performant machine running [OS X]() or [Windows]() operating systems.
+Theoretically it can be any machine, but practically it must be performant machine running [OS X](https://en.wikipedia.org/wiki/OS_X) or [Windows](https://en.wikipedia.org/wiki/Microsoft_Windows) operating systems.
 
 Also this system must have [Adobe After Effects](http://www.adobe.com/products/aftereffects.html) installed. Current software was successfully tested on Adobe After Effects CC 2015 (version 13.6.0)
 
@@ -36,8 +36,8 @@ nexrender --renderer --host=127.0.0.1:3000 --aerender="/Applications/Adobe After
 ```
 
 ## Details
-parameter | alias | default | description
+parameter | alias  | description
 :--|:-:|:-:|---
-`--renderer` | `-r` | | Tells apllication that you want to start rendering node
-`--host`     | `-h` | `"localhost:3000"` | `host:port`, where [api server]() is working
-`--aerender` |      | | Path to local binary **aerender** application that usualy is stored inside AE installation folder
+`--renderer` | `-r` | Tells apllication that you want to start rendering node
+`--host`     | `-h` | `host:port`, where [api server]() is working
+`--aerender` |      | Path to local binary **aerender** application that usualy is stored inside AE installation folder
