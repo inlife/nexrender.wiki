@@ -1,4 +1,7 @@
 # Project model
+Project model is used to store data about AE template (project). 
+
+This data is enough to create new rendering job, send it to api server. And then, after data is saved, one of rendering nodes will take this object and will start rendering process. After rendering is done - rendering node will update information about this project on the api server. If client api was listening for project changes all that time - it will fire a callback as soon as rendering will finish or an error will be encountered.
 
 ## Example:
 ```js
@@ -74,7 +77,6 @@ Type field is project type. It represents how project file will be handled while
 * custom - Renderer will skip copiying, and will try to download project from assets. 
 
 **Note:** If project's type is set to "custom" and asset with type "project" will not be found - an error will be triggered.
-
 
 ### settings
 |type|optional|
