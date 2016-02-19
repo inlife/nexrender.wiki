@@ -39,15 +39,11 @@
             patch: '/var/www/example.com/projects/', 
             name: 'script.js'
         }
-    ],
-    postActions: [{
-        name: 'youtube-upload',
-        /* other data */
-    }]
+    ]
 }
 ```
-## Description:
-##
+# Description:
+## project
 ### template
 |type|optional|
 |:-:|:-:|
@@ -113,7 +109,7 @@ StartFrame is field that tells **aerender** which frame should be first in compo
 
 Assets field is an array of [**asset**](#asset) objects.
 
-### asset
+## asset
 |type|optional|
 |:-:|:-:|
 |object|true|
@@ -128,7 +124,7 @@ Asset type is string that defines how this asset will be treated. List of availa
 * project - If [project.type](#type) is set to "custom" this asset type is obligatorily needs to be defined. In other case error will be raised
 * image - Using this type you are able to call [filter](#filters) methods for image processing.
 * audio - Currently there are no defined conditions assiciated with this value
-* script - This type describes type of files that will be treated as js [expressions](https://helpx.adobe.com/after-effects/using/expression-basics.html) for projects. They require an [asset.patch](#asset.patch) field to be defined.
+* script - This type describes type of files that will be treated as js [expressions](https://helpx.adobe.com/after-effects/using/expression-basics.html) for projects. They require an [asset.patch](#assetpatch) field to be defined.
 * data - This type is equal to "script".
 * "any-name" - There are no strict limits for asset types, so valid type can be any string
 
@@ -136,21 +132,47 @@ Asset type is string that defines how this asset will be treated. List of availa
 |type|optional|
 |:-:|:-:|
 |string|false|
-Asset src is url that points on the asset resource which is described in current asset entity. Asset will be downloaded straight outta that "src", and will be put next to template (project) file. See [download task]().
+Asset src is url that points on the asset resource which is described in current asset entity. Asset will be downloaded straight outta that "src", and will be put next to template (project) file. See [download task](https://github.com/Inlife/nexrender/blob/master/renderer/tasks/download.js).
 
 ### asset.name
 |type|optional|
 |:-:|:-:|
 |string|false|
-Asset name is field that describes under which name asset will be stored after download is complete. Used to rename asset to name that was set in AE template (project) file. For details see [rename task]()
+Asset name is field that describes under which name asset will be stored after download is complete. Used to rename asset to name that was set in AE template (project) file. For details see [rename task](https://github.com/Inlife/nexrender/blob/master/renderer/tasks/rename.js)
 
 **Note:** This process can be called **asset substitution**. One of basic concepts for AE project automation.
 
 ### asset.patch
 |type|optional|
 |:-:|:-:|
-|string| [asset.type](#asset.type) is set to 'script' or 'data' then `true`|
-Asset patch is string that stores absolute path to asset. **Absolute path on machine, where template was created**. It will be used in [patch-task]() to rewrite absolute path to new path (path on the machine that will start **aerender**), that points to current project working directory. For this task AE template (project) **must be saved as template (.aepx)** and have **xml** header inside.
+|string| [asset.type](#assettype) is set to 'script' or 'data' then `true`|
+Asset patch is string that stores absolute path to asset. **Absolute path on machine, where template was created**. It will be used in [patch-task](https://github.com/Inlife/nexrender/blob/master/renderer/tasks/patch.js) to rewrite absolute path to new path (path on the machine that will start **aerender**), that points to current project working directory. For this task AE template (project) **must be saved as template (.aepx)** and have **xml** header inside.
 
 **Note:** This task may not work with other versions of AE (older, newer). But anyways, its one of basic concepts for AE project automation too.
 
+### asset.filters
+|type|optional|
+|:-:|:-:|
+|array|true|
+Filters is array of [**filter**](#filter) objects.
+
+## filter
+|type|optional|
+|:-:|:-:|
+|object|true|
+Filter is entity that describes how image asset will be treated, and which methods of [image processing library](https://github.com/oliver-moran/jimp) will apllied to this image asset.
+See [filter task](https://github.com/Inlife/nexrender/blob/master/renderer/tasks/filter.js) for details.
+
+### filter.name
+|type|optional|
+|:-:|:-:|
+|string|false|
+Filter name is the name of method which will be called for this image. 
+
+### filter.params
+|type|optional|
+|:-:|:-:|
+|array|true|
+Array of plain params that will be passed as arguments to selected [method](#filtername).
+
+**Note:** List of all possible methods and arguments can be found here: [oliver-moran/jimp](https://github.com/oliver-moran/jimp).
