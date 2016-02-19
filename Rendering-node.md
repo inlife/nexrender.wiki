@@ -8,11 +8,13 @@ If you successfully (unsuccessfully) tested it on other versions, please let me 
 ## Description
 Rendering nodes are not static, they can be added/removed in any time. After laucning rendering node sends api request to find any (or particular) [**Project**](https://github.com/Inlife/nexrender/wiki/Project-model) to render.
 
+Rendering nodes are not strictly limited to run single instance per machine, and so they can be launched in several threads (instances of node.js process). If machine that is running those tasks is powerful enough. Also rendering node can be launched on same machine, that runs an [api server](https://github.com/Inlife/nexrender/wiki/Api-server). They can even be launched together using single terminal command.
+
 ## Prerequisites
 1. Your machine must have [node.js](https://nodejs.org/en/) >= 4.0, and [npm](https://www.npmjs.com/) installed.
 2. Your machine must have Adobe After Effects installed.
 3. Your version of Adobe After Effects must match versions that are installed on other machines in your `nexrender` network
-4. Your machine must have working HTTP/HTTPS connection to [api server]().
+4. Your machine must have working HTTP/HTTPS connection to [api server](https://github.com/Inlife/nexrender/wiki/Api-server).
 5. Your machine must have enough hard drive space to store rendered content.
 
 ## Instructions
@@ -35,10 +37,10 @@ nexrender --renderer --host=127.0.0.1:3000 --aerender="/Applications/Adobe After
 ```
 
 ## Details
-parameter | alias  | description
-:--|:-:|:-:|---
+line parameter | alias  | description
+:--|:-:|:--
 `--renderer` | `-r` | Tells apllication that you want to start rendering node
-`--host`     | `-h` | `host:port`, where [api server]() is working
+`--host`     | `-h` | `host:port`, where [api server](https://github.com/Inlife/nexrender/wiki/Api-server) is working
 `--aerender` |      | Path to local binary **aerender** application that usualy is stored inside AE installation folder
 
 ## Your render network structure
