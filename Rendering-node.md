@@ -1,0 +1,43 @@
+# Rendering node
+It is any desktop environment that is running instance of `nexrender.renderer`. 
+Theoretically it can be any machine, but practically it must be performant machine running [OS X]() or [Windows]() operating systems.
+
+Also this system must have [Adobe After Effects](http://www.adobe.com/products/aftereffects.html) installed. Current software was successfully tested on Adobe After Effects CC 2015 (version 13.6.0)
+
+If you successfully (unsuccessfully) tested it on other versions, please let me know!
+
+## Description
+Rendering nodes are not static, they can be added/removed in any time. After laucning rendering node sends api request to find any (or particular) [**Project**](https://github.com/Inlife/nexrender/wiki/Project-model) to render.
+
+## Prerequisites
+1. Your machine must have [node.js](https://nodejs.org/en/) >= 4.0, and [npm](https://www.npmjs.com/) installed.
+2. Your machine must have Adobe After Effects installed.
+3. Your version of Adobe After Effects must match versions that are installed on other machines in your `nexrender` network
+4. Your machine must have working HTTP/HTTPS connection to [api server]().
+5. Your machine must have enough hard drive space to store rendered content.
+
+## Instructions
+Create directory for your renderer:
+
+```sh
+mkdir ~/nexrender && cd ~/nexrender
+```
+
+Download and install latest version of `nexrender` globally:
+
+```sh
+npm install -g nexrender
+```
+
+Start `nexrender` rendering node:
+
+```sh
+nexrender --renderer --host=127.0.0.1:3000 --aerender="/Applications/Adobe After Effects CC 2015/aerender"
+```
+
+## Details
+parameter | alias | default | description
+:--|:-:|:-:|---
+`--renderer` | `-r` | | Tells apllication that you want to start rendering node
+`--host`     | `-h` | `"localhost:3000"` | `host:port`, where [api server]() is working
+`--aerender` |      | | Path to local binary **aerender** application that usualy is stored inside AE installation folder
