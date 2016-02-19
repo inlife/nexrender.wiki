@@ -1,0 +1,1 @@
+Api server it's any desktop/server environment that is running instance of `nexrender.server`.
