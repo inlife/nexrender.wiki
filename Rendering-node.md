@@ -44,6 +44,10 @@ parameters | alias  | description
 `--renderer` | `-r` | Tells apllication that you want to start rendering node
 `--host`     | `-h` | `host:port`, where [api server](https://github.com/Inlife/nexrender/wiki/API-server) is working
 `--aerender` |      | Path to local **aerender** binary
+`--mp`       |      | Use multi frame render
+`--mem`      |      | `--mem="25 25"` Percents of memory
+
+For last two options, look documentation on [Adobe's site](https://helpx.adobe.com/after-effects/using/automated-rendering-network-rendering.html).
 
 ## Your render network structure
 ![scheme](https://cloud.githubusercontent.com/assets/2182108/13123764/84efaf94-d5c6-11e5-9517-69f940bfadbc.png)
