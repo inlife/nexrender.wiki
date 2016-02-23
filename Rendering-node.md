@@ -1,7 +1,10 @@
 Rendering node it's any desktop environment that is running instance of `nexrender.renderer`. 
 Theoretically it can be any machine, but practically it must be performant machine running [OS X](https://en.wikipedia.org/wiki/OS_X) or [Windows](https://en.wikipedia.org/wiki/Microsoft_Windows) operating systems.
 
-Also this system must have [Adobe After Effects](http://www.adobe.com/products/aftereffects.html) installed. Current software was successfully tested on Adobe After Effects CC 2015 (version 13.6.0)
+Also this system must have [Adobe After Effects](http://www.adobe.com/products/aftereffects.html) installed. Current software was successfully tested on:
+
+* Adobe After Effects CC (version 12.1.168) [OS X 10.11.2, Windows 10 64bit]
+* Adobe After Effects CC 2015 (version 13.6.0) [OS X 10.11.2]
 
 If you successfully (unsuccessfully) tested it on other versions, please let me know!
 
