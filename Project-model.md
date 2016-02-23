@@ -9,9 +9,9 @@ This data is enough to create new rendering job, send it to api server. And then
 {
     template: 'template1.aepx',
     composition: 'composition1',
-    type: 'custom',
     settings: {
         outputModule: 'h264',
+        outputExt: 'mp4',
         startFrame: 0,
         endFrame: 542
     },
@@ -19,7 +19,7 @@ This data is enough to create new rendering job, send it to api server. And then
         {
             type: 'project',
             src: 'http://example.com/projects/proj1.aepx',
-            name: 'template10.aepx'
+            name: 'template1.aepx'
         }, {
             type: 'image',
             src: 'http://example.com/images/image1.jpg',
@@ -39,7 +39,6 @@ This data is enough to create new rendering job, send it to api server. And then
         }, {
             type: 'script',
             src: 'http://example.com/projects/script.js',
-            patch: '/var/www/example.com/projects/', 
             name: 'script.js'
         }
     ]
@@ -66,18 +65,6 @@ Composition field is name of [composition](https://helpx.adobe.com/after-effects
 
 *Examples: (comp1, "newComp")*
 
-### type
-|type|optional|
-|:-:|:-:|
-|string|true|
-
-Type field is project type. It represents how project file will be handled while initializing renderer ([setup task](https://github.com/Inlife/nexrender/blob/master/renderer/tasks/setup.js)). All project types are listed below:
-
-* default - Renderer will try to copy project template from "templates" dir.
-* custom - Renderer will skip copiying, and will try to download project from assets. 
-
-**Note:** If project's type is set to "custom" and asset with type "project" will not be found - an error will be triggered.
-
 ### settings
 |type|optional|
 |:-:|:-:|
@@ -92,6 +79,14 @@ Settings represent options that will be passed direclty to **aerender** process 
 OutputModule field describes the name of [output module template](https://helpx.adobe.com/after-effects/using/basics-rendering-exporting.html) that will be used to render current project. You can define your own output templates as described in link above. 
 
 **Note:** default value is: "h264". I suggest you to check your AE configuration, to verify that you have that output module, and if not - you must create one.
+
+### settings.outputExt
+|type|optional|
+|:-:|:-:|
+|string|true|
+OutputExt field describes which file extension will be used to save render file. Make sure this file ext. corresponds to the right [output module template](https://helpx.adobe.com/after-effects/using/basics-rendering-exporting.html) that will be used to render current project.
+
+**Note:** default value is: "mp4". It's perfectly pairs with "h264" output module template, see above.
 
 ### settings.startFrame
 |type|optional|
@@ -126,9 +121,18 @@ Asset type is string that defines how this asset will be treated. List of availa
 * project - If [project.type](#type) is set to "custom" this asset type is obligatorily needs to be defined. In other case error will be raised
 * image - Using this type you are able to call [filter](#filters) methods for image processing.
 * audio - Currently there are no defined conditions assiciated with this value
-* script - This type describes type of files that will be treated as js [expressions](https://helpx.adobe.com/after-effects/using/expression-basics.html) for projects. They require an [asset.patch](#assetpatch) field to be defined.
+* script - This type describes type of files that will be treated as js [expressions](https://helpx.adobe.com/after-effects/using/expression-basics.html) for projects.
 * data - This type is equal to "script".
 * "any-name" - There are no strict limits for asset types, so valid type can be any string
+
+**Note:** For asset types **script** and **data** (they are meant to be used as expressions inside project) suggested AE project expression syntax should look like this:
+
+```js
+$.evalFile("/Users/myuser/Projects/myrpoject/myscript.js"); data.text
+// or
+$.evalFile("C:\\MyFiles\\AE\\Proj1\\myscript.js"); getTextForMyVideoTitle()
+```
+Because of absolute path's restriction, pather will try to parse your absolute path inside project file and automatically replace it to absolute path to downloaded asset on the rendering node.
 
 ### asset.src 
 |type|optional|
@@ -143,14 +147,6 @@ Asset src is url that points on the asset resource which is described in current
 Asset name is field that describes under which name asset will be stored after download is complete. Used to rename asset to name that was set in AE template (project) file. For details see [rename task](https://github.com/Inlife/nexrender/blob/master/renderer/tasks/rename.js)
 
 **Note:** This process can be called **asset substitution**. One of basic concepts for AE project automation.
-
-### asset.patch
-|type|optional|
-|:-:|:-:|
-|string| [asset.type](#assettype) is set to 'script' or 'data' then `true`|
-Asset patch is string that stores absolute path to asset. **Absolute path on machine, where template was created**. It will be used in [patch-task](https://github.com/Inlife/nexrender/blob/master/renderer/tasks/patch.js) to rewrite absolute path to new path (path on the machine that will start **aerender**), that points to current project working directory. For this task AE template (project) **must be saved as template (.aepx)** and have **xml** header inside.
-
-**Note:** This task may not work with other versions of AE (older, newer). But anyways, its one of basic concepts for AE project automation too.
 
 ### asset.filters
 |type|optional|
