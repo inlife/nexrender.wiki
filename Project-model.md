@@ -134,6 +134,8 @@ $.evalFile("C:\\MyFiles\\AE\\Proj1\\myscript.js"); getTextForMyVideoTitle()
 ```
 Because of absolute path's restriction, pather will try to parse your absolute path inside project file and automatically replace it to absolute path to downloaded asset on the rendering node.
 
+**Note:** Very important, if you want use **data/script** assets in your project, you must save your AE project as a [template](https://helpx.adobe.com/after-effects/using/projects.html#xml_project_files) (**.aepx** ext.)
+
 ### asset.src 
 |type|optional|
 |:-:|:-:|
