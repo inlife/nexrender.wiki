@@ -76,7 +76,7 @@ Settings represent options that will be passed direclty to **aerender** process 
 |type|optional|
 |:-:|:-:|
 |string|true|
-OutputModule field describes the name of [output module template](https://helpx.adobe.com/after-effects/using/basics-rendering-exporting.html) that will be used to render current project. You can define your own output templates as described in link above. 
+OutputModule field describes the name of [output module template](https://helpx.adobe.com/after-effects/using/basics-rendering-exporting.html#output_modules_and_output_module_settings) that will be used to render current project. You can define your own output templates as described in link above. 
 
 **Note:** default value is: "h264". I suggest you to check your AE configuration, to verify that you have that output module, and if not - you must create one.
 
