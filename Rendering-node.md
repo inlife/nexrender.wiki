@@ -3,8 +3,11 @@ Theoretically it can be any machine, but practically it must be performant machi
 
 Also this system must have [Adobe After Effects](http://www.adobe.com/products/aftereffects.html) installed. Current software was successfully tested on:
 
+* Adobe After Effects CS 5.5 [OS X 10.14.2]
 * Adobe After Effects CC (version 12.1.168) [OS X 10.11.2, Windows 10 64bit]
 * Adobe After Effects CC 2015 (version 13.6.0) [OS X 10.11.2]
+* Adobe After Effects CC 2018.3 [Windows 2012 Server R2 Datacenter]
+* Adobe After Effects CC 2019 [OS X 10.14.2]
 
 If you successfully (unsuccessfully) tested it on other versions, please let me know!
 
