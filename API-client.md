@@ -1,1 +1,1 @@
-API client
+The page has been moved to [https://github.com/inlife/nexrender#using-api](https://github.com/inlife/nexrender#using-api).
