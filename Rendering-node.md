@@ -1,1 +1,1 @@
-The page has been moved to [inlife/nexrender#nexrender-worker](https://github.com/inlife/nexrender#nexrender-worker).
+The page has been moved to [https://github.com/inlife/nexrender#nexrender-worker](https://github.com/inlife/nexrender#nexrender-worker).
